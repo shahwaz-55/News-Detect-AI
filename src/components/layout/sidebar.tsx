@@ -1,6 +1,6 @@
 'use client';
 
-import { Shield, LayoutDashboard, BrainCircuit, BotMessageSquare } from 'lucide-react';
+import { Shield, LayoutDashboard, BrainCircuit, BotMessageSquare, History, FileText } from 'lucide-react';
 import {
   Sidebar,
   SidebarHeader,
@@ -8,11 +8,19 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarContent,
-  SidebarFooter
 } from '@/components/ui/sidebar';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { Badge } from '../ui/badge';
+
+const handleScroll = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
+  e.preventDefault();
+  const href = e.currentTarget.href;
+  const targetId = href.replace(/.*#/, "");
+  const elem = document.getElementById(targetId);
+  elem?.scrollIntoView({
+    behavior: "smooth",
+  });
+};
 
 export default function AppSidebar() {
   const pathname = usePathname();
@@ -41,14 +49,36 @@ export default function AppSidebar() {
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
+           <SidebarMenuItem>
+             <SidebarMenuButton
+              asChild
+              tooltip={{ children: 'Summarizer' }}
+            >
+              <Link href="#summarize" onClick={handleScroll}>
+                <FileText />
+                <span>Summarizer</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
           <SidebarMenuItem>
              <SidebarMenuButton
               asChild
               tooltip={{ children: 'Predict' }}
             >
-              <Link href="#predict">
+              <Link href="#predict" onClick={handleScroll}>
                 <BrainCircuit />
                 <span>Predict</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+             <SidebarMenuButton
+              asChild
+              tooltip={{ children: 'History' }}
+            >
+              <Link href="#history" onClick={handleScroll}>
+                <History />
+                <span>History</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>

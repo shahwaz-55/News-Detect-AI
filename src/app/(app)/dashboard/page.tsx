@@ -8,6 +8,7 @@ import { WordFrequencyChart } from '@/components/dashboard/word-frequency-chart'
 import { PredictionTool } from '@/components/dashboard/prediction-tool';
 import { AnimatePresence, motion } from 'framer-motion';
 import { DatasetInsights } from '@/components/dashboard/dataset-insights';
+import { ArticleSummarizer } from '@/components/dashboard/article-summarizer';
 
 export type Metrics = {
   accuracy: number;
@@ -47,6 +48,7 @@ export default function DashboardPage() {
               </motion.div>
             )}
           </AnimatePresence>
+          <ArticleSummarizer />
           <PredictionTool />
         </div>
       </main>

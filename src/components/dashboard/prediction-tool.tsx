@@ -4,7 +4,7 @@ import { useState, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
-import { Loader2, Check, AlertTriangle, Download, Trash2, Upload } from 'lucide-react';
+import { Loader2, Check, AlertTriangle, Download, Trash2, Upload, History } from 'lucide-react';
 import { Badge } from '../ui/badge';
 import { cn } from '@/lib/utils';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -176,11 +176,15 @@ export function PredictionTool() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.5 }}
+            id="history"
           >
             <Card>
               <CardHeader className="flex flex-row items-center justify-between">
                 <div>
-                  <CardTitle>Prediction History</CardTitle>
+                  <CardTitle className="flex items-center gap-2">
+                    <History />
+                    Prediction History
+                  </CardTitle>
                   <CardDescription>A log of your recent analyses.</CardDescription>
                 </div>
                 <div className="flex gap-2">
@@ -195,30 +199,32 @@ export function PredictionTool() {
                 </div>
               </CardHeader>
               <CardContent>
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Date</TableHead>
-                      <TableHead>Prediction</TableHead>
-                      <TableHead>Article Snippet</TableHead>
-                      <TableHead>Reasoning</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {history.map((item, index) => (
-                      <TableRow key={index}>
-                        <TableCell className="text-xs">{item.timestamp}</TableCell>
-                        <TableCell>
-                          <Badge variant={item.prediction === 'FAKE' ? 'destructive' : 'default'} className={cn(item.prediction === 'REAL' && 'bg-green-600')}>
-                            {item.prediction}
-                          </Badge>
-                        </TableCell>
-                        <TableCell className="text-sm text-muted-foreground italic">"{item.text.substring(0, 50)}..."</TableCell>
-                        <TableCell className="text-sm">{item.reasoning}</TableCell>
+                <div className="max-h-[300px] overflow-y-auto rounded-md border">
+                  <Table>
+                    <TableHeader className="sticky top-0 bg-muted/50">
+                      <TableRow>
+                        <TableHead>Date</TableHead>
+                        <TableHead>Prediction</TableHead>
+                        <TableHead>Article Snippet</TableHead>
+                        <TableHead>Reasoning</TableHead>
                       </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
+                    </TableHeader>
+                    <TableBody>
+                      {history.map((item, index) => (
+                        <TableRow key={index}>
+                          <TableCell className="text-xs">{item.timestamp}</TableCell>
+                          <TableCell>
+                            <Badge variant={item.prediction === 'FAKE' ? 'destructive' : 'default'} className={cn(item.prediction === 'REAL' && 'bg-green-600')}>
+                              {item.prediction}
+                            </Badge>
+                          </TableCell>
+                          <TableCell className="text-sm text-muted-foreground italic">"{item.text.substring(0, 50)}..."</TableCell>
+                          <TableCell className="text-sm">{item.reasoning}</TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </div>
               </CardContent>
             </Card>
           </motion.div>
