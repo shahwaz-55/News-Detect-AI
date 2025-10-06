@@ -1,10 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
-import { Loader2, Check, AlertTriangle, Download, Trash2 } from 'lucide-react';
+import { Loader2, Check, AlertTriangle, Download, Trash2, Upload } from 'lucide-react';
 import { Badge } from '../ui/badge';
 import { cn } from '@/lib/utils';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -25,6 +25,7 @@ export function PredictionTool() {
   const [currentPrediction, setCurrentPrediction] = useState<Omit<PredictionResult, 'text' | 'timestamp'> | null>(null);
   const [history, setHistory] = useState<PredictionResult[]>([]);
   const { toast } = useToast();
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleAnalyze = async () => {
     if (!text.trim()) return;
@@ -95,16 +96,39 @@ export function PredictionTool() {
     });
   }
 
+  const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const fileContent = e.target?.result as string;
+        setText(fileContent);
+      };
+      reader.onerror = () => {
+        toast({
+          variant: 'destructive',
+          title: 'Error reading file',
+          description: 'Could not read the selected file. Please try again.',
+        });
+      };
+      reader.readAsText(file);
+    }
+  };
+
+  const triggerFileUpload = () => {
+    fileInputRef.current?.click();
+  };
+
   return (
     <>
       <Card id="predict">
         <CardHeader>
           <CardTitle>Real-time Prediction Tool</CardTitle>
-          <CardDescription>Enter a news article text to predict if it is REAL or FAKE using AI.</CardDescription>
+          <CardDescription>Enter a news article text to predict if it is REAL or FAKE using AI. You can also upload a .txt file.</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4">
           <Textarea
-            placeholder="Paste your news article here..."
+            placeholder="Paste your news article here or upload a file..."
             value={text}
             onChange={(e) => setText(e.target.value)}
             rows={8}
@@ -131,9 +155,16 @@ export function PredictionTool() {
               )}
               </AnimatePresence>
             </div>
-            <Button onClick={handleAnalyze} disabled={isLoading || !text.trim()} className="w-full sm:w-32">
-              {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Analyze'}
-            </Button>
+            <div className="flex w-full sm:w-auto sm:justify-end gap-2">
+              <input type="file" ref={fileInputRef} onChange={handleFileUpload} accept=".txt" className="hidden" />
+              <Button onClick={triggerFileUpload} variant="outline" className="w-full sm:w-auto">
+                <Upload className="h-4 w-4 mr-2" />
+                Upload File
+              </Button>
+              <Button onClick={handleAnalyze} disabled={isLoading || !text.trim()} className="w-full sm:w-32">
+                {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Analyze'}
+              </Button>
+            </div>
           </div>
         </CardContent>
       </Card>
