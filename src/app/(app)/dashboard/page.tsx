@@ -42,10 +42,10 @@ export default function DashboardPage() {
               >
                 <EvaluationSection metrics={metrics} />
                 <WordFrequencyChart />
-                <PredictionTool />
               </motion.div>
             )}
           </AnimatePresence>
+          <PredictionTool />
         </div>
       </main>
     </div>
