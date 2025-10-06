@@ -7,6 +7,7 @@ import { EvaluationSection } from '@/components/dashboard/evaluation-section';
 import { WordFrequencyChart } from '@/components/dashboard/word-frequency-chart';
 import { PredictionTool } from '@/components/dashboard/prediction-tool';
 import { AnimatePresence, motion } from 'framer-motion';
+import { DatasetInsights } from '@/components/dashboard/dataset-insights';
 
 export type Metrics = {
   accuracy: number;
@@ -41,6 +42,7 @@ export default function DashboardPage() {
                 className="grid gap-8"
               >
                 <EvaluationSection metrics={metrics} />
+                <DatasetInsights />
                 <WordFrequencyChart />
               </motion.div>
             )}
